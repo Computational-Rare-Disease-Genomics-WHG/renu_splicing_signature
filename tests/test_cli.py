@@ -52,12 +52,12 @@ def test_stem3_selects_separate_signature_on_example(tmp_path):
     result = run_cli("--example", "--stem3", "--details", details)
     assert result.returncode == 0, result.stderr
     rows = parse_tsv(result.stdout)
-    assert all(row["n_events_expected"] == "7" for row in rows)
+    assert all(row["n_events_expected"] == "6" for row in rows)
     assert not result.stderr
-    assert all(row["n_events_used"] == "7" for row in rows)
+    assert all(row["n_events_used"] == "6" for row in rows)
     assert all(row["status"] == "complete" for row in rows)
     events = {row["event"].split(":")[1] for row in parse_tsv(details.read_text())}
-    assert events == {"SF1", "PRRC2C", "NUP98", "GNB1", "MAP4K4", "HNRNPC", "MAP3K4"}
+    assert events == {"SF1", "PRRC2C", "NUP98", "GNB1", "MAP4K4", "HNRNPC"}
     reference = run_cli("--example", "--config", ROOT / "config" / "stem3.toml")
     assert reference.returncode == 0, reference.stderr
     assert result.stdout == reference.stdout
@@ -459,7 +459,7 @@ def test_help_and_version():
     ):
         assert option in help_result.stdout
     assert "--intercept" not in help_result.stdout
-    assert run_cli("--version").stdout.strip() == "renu-score 0.2.1"
+    assert run_cli("--version").stdout.strip() == "renu-score 0.2.2"
 
 
 def test_toml_minimum_depth_controls_scores_and_details(

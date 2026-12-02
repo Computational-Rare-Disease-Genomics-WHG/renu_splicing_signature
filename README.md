@@ -4,8 +4,7 @@ A command-line tool accompanying [Dawes et al., A cross-tissue splicing
 signature as a quantitative biomarker for ReNU
 syndrome](https://doi.org/10.64898/2026.09.26.26364077).
 
-Quantifies the eleven-event *RNU4-2* n.64_65insT splicing signature or the
-provisional seven-event Stem III signature from
+Quantifies the eleven-event *RNU4-2* n.64_65insT splicing signature or the provisional six-event Stem III signature from
 [`rMATS`](https://doi.org/10.1038/s41596-023-00944-2) junction counts.
 
 ## Install
@@ -91,7 +90,7 @@ This tool does not train a new splicing signature model.
 The eleven splicing events and fitted model parameters for the n.64_65insT signature are bundled with the tool in
 [`config/insT.toml`](config/insT.toml).
 
-Use `--stem3` to test the provisional seven-event Stem III signature, bundled in
+Use `--stem3` to test the provisional six-event Stem III signature, bundled in
 [`config/stem3.toml`](config/stem3.toml).
 
 To customise the signature, copy and edit the example TOML and use the `--config` CLI option:
