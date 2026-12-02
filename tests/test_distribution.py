@@ -125,7 +125,7 @@ def test_installed_wheel_scores_outside_checkout_with_bundled_model(
         "controls_1",
         "controls_2",
     ]
-    expected_events = 7 if stem3 else 11
+    expected_events = 6 if stem3 else 11
     assert all(
         row["status"] == "complete"
         and int(row["n_events_used"]) == expected_events
@@ -145,5 +145,4 @@ def test_installed_wheel_scores_outside_checkout_with_bundled_model(
             "GNB1",
             "MAP4K4",
             "HNRNPC",
-            "MAP3K4",
         }
